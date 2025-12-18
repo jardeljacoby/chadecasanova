@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá de Casa Nova - Jardel & Eduarda</title>
+    <style>
+        /* ESTILOS GERAIS */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9; /* Cor de fundo suave */
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: #7f8c8d;
+            font-weight: 300;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .chamada {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+         .qrcode {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        /* --- ÁREA DO GIF (AQUI QUE VOCÊ MEXE NO TAMANHO) --- */
+        .gif-container img {
+            /* Mude a largura abaixo para aumentar/diminuir o GIF */
+            width: 300px; 
+            
+            /* Mantém a proporção correta */
+            height: auto; 
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* ÁREA DO QR CODE */
+        .qrcode-container img {
+            width: 200px; /* Tamanho do QR Code */
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            margin-bottom: 20px;
+        }
+
+        /* BOTÃO DE COPIAR */
+        .btn-copiar {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-copiar:hover {
+            background-color: #219150;
+            transform: scale(1.05);
+        }
+
+        .btn-copiar:active {
+            transform: scale(0.95);
+        }
+
+        /* MENSAGEM DE CONFIRMAÇÃO (TOAST) */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            bottom: 30px;
+            font-size: 17px;
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Chá de casa nova 🏡</h1>
+    <h2>Jardel & Eduarda 👩🏽‍❤️‍👨🏻</h2>
+
+    <p class="chamada">Faz um piczin ai pufavo? 🙏</p>
+
+    <div class="gif-container">
+        <img src="Davigif.gif" alt="Gif animado">
+    </div>
+
+    <p class="qrcode">QR Code:</p>
+
+    <div class="qrcode-container">
+        <img src="qr_code.png" alt="QR Code Pix" id="img-qrcode">
+    </div>
+
+    <button class="btn-copiar" onclick="copiarChave()">
+        📋 Copiar Chave Pix
+    </button>
+
+    <div id="toast">Chave Pix copiada com sucesso!</div>
+
+    <script>
+        // --- CONFIGURAÇÃO DA CHAVE PIX ---
+        // Coloque sua chave PIX dentro das aspas abaixo
+        const chavePix = "7f6e78bb-7bf7-49d2-a9ac-18989116a99c"; 
+
+        function copiarChave() {
+            // Tenta copiar para a área de transferência
+            navigator.clipboard.writeText(chavePix).then(function() {
+                mostrarMensagem();
+            }, function(err) {
+                console.error('Erro ao copiar: ', err);
+                alert("Não foi possível copiar automaticamente. A chave é: " + chavePix);
+            });
+        }
+
+        function mostrarMensagem() {
+            var x = document.getElementById("toast");
+            x.className = "show";
+            // A mensagem desaparece após 3 segundos (3000 milissegundos)
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+
+</body>
+</html>
